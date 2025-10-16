@@ -6,14 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "contentlayer": "contentlayer build"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "autoprefixer": "^10.4.21",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "contentlayer": "^0.3.4",
+    "contentlayer": "^0.2.6",
     "lucide-react": "^0.544.0",
     "next": "15.5.4",
     "next-contentlayer": "^0.3.4",
