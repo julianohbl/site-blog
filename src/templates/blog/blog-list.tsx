@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import { Search } from "../../components/search/search";
+import { PostCard } from "./components/post-card";
 
 export function BlogList() {
   const router = useRouter();
@@ -31,6 +32,17 @@ export function BlogList() {
       </header>
 
       {/* Listagem de posts */}
+      <PostCard
+        title="Transformando seu negócio em uma loja virtual"
+        description="Se vocé está buscando uma maneira simples e eficaz de vender seus produtos online, o Site.Set é a solução perfeita para vocé."
+        date="06/09/2025"
+        slug="/transformando"
+        image="/assets/primeiro-post.png"
+        author={{
+          avatar: "/customer-01.png",
+          name: "Aspen Dokidis",
+        }}
+      />
     </div>
   );
 }
