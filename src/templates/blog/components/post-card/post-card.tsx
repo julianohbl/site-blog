@@ -51,7 +51,7 @@ export const PostCard = ({
             {title}
           </h2>
 
-          <p className="text-gray-300 text-body-sm line-clamp-3">
+          <p className="text-gray-300 text-body-sm line-clamp-3 min-h-[4.5rem]">
             {description}
           </p>
 
