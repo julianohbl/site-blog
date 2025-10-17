@@ -2,14 +2,16 @@ import { useRouter } from "next/router";
 import { Search } from "../../components/search/search";
 import { PostCard } from "./components/post-card";
 import { PostGridCard } from "./components/post-grid-card";
+import { allPosts } from "contentlayer/generated";
 
 export function BlogList() {
   const router = useRouter();
   const query = router.query.q as string;
-
   const pageTitle = query
     ? `Resultados de busca para "${query}"`
     : "Dicas e estratégias para impulsonar o seu negócio";
+
+  const posts = allPosts;
 
   return (
     <div className="flex flex-col py-24 flex-grow h-full">
@@ -34,17 +36,20 @@ export function BlogList() {
 
       {/* Listagem de posts */}
       <PostGridCard>
-        <PostCard
-          title="Transformando seu negócio em uma loja virtual"
-          description="Se vocé está buscando uma maneira simples e eficaz de vender seus produtos online, o Site.Set é a solução perfeita para vocé."
-          date="06/09/2025"
-          slug="/transformando"
-          image="/assets/primeiro-post.png"
-          author={{
-            avatar: "/customer-01.png",
-            name: "Aspen Dokidis",
-          }}
-        />
+        {posts.map((post) => (
+          <PostCard
+            key={post._id}
+            title={post.title}
+            description={post.description}
+            date={new Date(post.date).toLocaleDateString("pt-BR")}
+            slug={post.slug}
+            image={post.image?.trimEnd()}
+            author={{
+              avatar: post.author?.avatar,
+              name: post.author?.name,
+            }}
+          />
+        ))}
       </PostGridCard>
     </div>
   );
